@@ -1,10 +1,22 @@
+/*====================== PHISICS ========================*/
 :root {
-    --canvas-width: 800px;
-    --canvas-height: 600px;
+    --canvas-width: 500px;
+    --canvas-height: 500px;
     --element-height: 44px;
 }
 
 /* <!------------------ top panel ----------------> */
+.flex-section {
+    display: flex; 
+    width: var(--canvas-width); 
+    justify-content: space-between;
+    margin-bottom: 6px;
+}
+
+.emoji-font {
+   font-size: 26px; 
+   padding: 0;
+}
 
 input[type="text"],
 select,
@@ -15,16 +27,11 @@ button {
     height: var(--element-height);
 }
 
+select,
 button {
     background-color: rgb(42, 111, 113);
     padding-top: 8px;
-}
-
-select {
-    background-color: rgb(42, 111, 113);
-    padding: 4px;
-    width: 140px;
-    color: white;
+    width: 80px; 
 }
 
 input[type="checkbox"] {
@@ -32,37 +39,29 @@ input[type="checkbox"] {
 }
 
 input[type="text"] {
-    width: calc(var(--canvas-width) - 325px);
+    width: calc(var(--canvas-width) - 240px);
     padding: 10px;
     text-align: center;
 }
 
 input[type="range"] {
-    width: calc((var(--canvas-width) - 220px) / 2);
+    width: calc((var(--canvas-width) - 240px));
 }
 
-input[type="range"] {
-    display: inline;
-    width: 300px;
-    margin-right: 20px;
+
+select {
+    width: 140px;
+    color: white;
+    padding-top: 4px;    
 }
 
 #helpButton {
-    background-color: lightblue;
+    background-color: lightblue
 }
 
-#time,
 #info {
     margin-left: 50px;
     font-size: large;
-}
-
-label {
-    display: inline;
-}
-
-section {
-    margin-bottom: 6px;
 }
 /* <!------------------ canvases ----------------> */
 
@@ -86,10 +85,7 @@ section {
     z-index: 1;
 }
 
-/* ------------------ bottom panel ---------------- */
-.bottom-panel {
-   margin-top: 8px;
-} 
+/* <!------------------ bottom panel ----------------> */
 
 .scene-select {
     display: inline; 
@@ -106,6 +102,19 @@ section {
     width: 70px;
 }
 
+/*  -------------------- for help.html ------------------- */
+
+h1, h2 {
+    color:dodgerblue
+}
+p {
+    padding: 10px;
+    font-size: large;
+    background-color:aliceblue;
+    margin: 1px;
+}
+
+/* =================================================== */
 textarea {
      width: calc(var(--canvas-width));
 }
