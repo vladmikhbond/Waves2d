@@ -1,3 +1,4 @@
 import Controller from "./controller/controller.js";
 
-new Controller();
+export const controller = new Controller();
+export const KEY_PREFIX = "waves2d.";

@@ -86,22 +86,61 @@ export default class Controller
         const saveSceneButton = <HTMLButtonElement>document.getElementById("saveSceneButton");
         const removeSceneButton = <HTMLButtonElement>document.getElementById("removeSceneButton");
 
-        const areaEl = <HTMLTextAreaElement>document.getElementById("savedSceneText"); 
+        function fillSavedSelect() {
+            const keys = Object.keys(localStorage);
+            keys.sort();
+            sceneSelect.innerHTML = "";
+            // Add options to savedSelect element. One option for every key.
+            keys.forEach((key) => {
+                const option = document.createElement("option");
+                option.value = key;
+                option.textContent = key;
+                sceneSelect.appendChild(option);
+            });
+        }
 
+        // Зберегти сцену в базі даних
+        //
         saveSceneButton.addEventListener("click", () => {
-            areaEl.value = sceneToJson(this.space);
+            if (!sceneName.value) 
+                return;
+            const script = this.getCurrentModelAsJson();          
+            localStorage.setItem(sceneName.value, script);
+            fillSavedSelect();
         });
-
+        
+        // Завантажити сцену з бази даних
+        // 
+        sceneSelect.addEventListener("click",   () => {
+            let key = sceneSelect.selectedOptions[0].value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                this.setCurrentModelWithJson(val);
+            } else {
+                alert("No script");
+            }
+        });     
+ 
+        // Видалити сцену з бази даних
+        //
         removeSceneButton.addEventListener("click", () => {
-            areaEl.value = "";
+            let key = sceneName.value;
+            const val = localStorage.getItem(key);
+            if (val) {
+                localStorage.removeItem(key);
+                fillSavedSelect();
+                // Show the first scene
+                if (sceneSelect.options.length > 0) {
+                    sceneSelect.dispatchEvent(new Event("change"));
+                }
+            }
+
         });
 
-        sceneSelect.addEventListener("click", () => {
-            this.setCurrentModelWithJson(areaEl.value);
+        fillSavedSelect();
 
-        });
     }
-
+ 
 
 //#region other listeners
 

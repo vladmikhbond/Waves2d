@@ -75,7 +75,7 @@ export function sceneToJson(space: Space): string {
             r2: bar.r2,
             c2: bar.c2
         })),
-        paramsValue: (<HTMLInputElement>document.getElementById("spaceParams")).value
+        paramsValue: (<HTMLInputElement>document.getElementById("infoParams")).value
     };
 
     return JSON.stringify(scene, null, 2);
@@ -141,5 +141,5 @@ export function restoreSceneFromJson(json: string, space: Space): void {
         space.addReceiver(receiver);
     }
 
-    (<HTMLInputElement>document.getElementById("spaceParams")).value = scene.paramsValue;
+    (<HTMLInputElement>document.getElementById("infoParams")).value = scene.paramsValue;
 }
