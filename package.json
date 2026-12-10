@@ -5,7 +5,9 @@
   "main": "main.js",
   "scripts": {
     "build": "node scripts/build.js",
-    "start": "node scripts/build.js && npx live-server dist --port=5502"
+    "start": "node scripts/build.js && npx live-server dist --port=5502",
+    "build2": "node scripts/build2.js",
+    "start2": "node scripts/build2.js && npx live-server dist2 --port=5502"
   },
 
   "keywords": [],

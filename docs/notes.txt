@@ -1,18 +1,11 @@
 TODO
-зберігання сцен
-параметри розміру ?
-help
+
 
 ---- налагодження
 npm run build
-переконатися, що npm run serve працює
 Запустити відлагодження через launch.json
 
+Для доєднання до PhisHub будувати командою 
+npm run start2
+результат буде в папці dist2 
 
-
------------Встановлення на nginx (запит: https://tss.co.ua/waves2d/dist/)
-
-scp -r "C:\Git\TS\Waves2d\dist" vmbo@192.168.0.101:/tmp/
-ssh vmbo@192.168.0.101 
-sudo rm -rf /var/www/html/waves2d/dist
-sudo mv /tmp/dist /var/www/html/waves2d/
