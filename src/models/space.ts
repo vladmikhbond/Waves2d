@@ -38,8 +38,13 @@ export default class Space
                 this.nodes[i][j] = new Node(loss);
             }
         }
-
     }
+
+    clear() {
+        this.oscillators = []
+        this.receivers = []
+        this.bars = []
+    }    
 
     getOscillatorAt(r: number, c: number): Oscillator | null
     {

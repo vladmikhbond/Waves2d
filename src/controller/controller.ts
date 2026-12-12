@@ -37,8 +37,8 @@ export default class Controller
     constructor() {
         const ps = getParams("infoParams");   // "size: 500, k: 0.49, loss: 0.0"
         this.space = new Space(ps.size, ps.k, ps.loss); 
-        this.addOtherListeners();
-        this.addMouseListeners(canvas2d);
+        this.addHandlers();
+        this.addMouseHandlers(canvas2d);
         this.addDataHandlers() 
         this.initCanvases()
     }
@@ -144,12 +144,14 @@ export default class Controller
 
 //#region other listeners
 
-    addOtherListeners() 
+    addHandlers() 
     {
-        // runButton
+        // Run-Stop button
         document.getElementById("runButton")!.addEventListener("click", () => {
-            if (this.timer) this.stop(); 
-            else this.run();
+            if (this.timer) 
+                this.stop(); 
+            else 
+                this.run();
         });
         
         // dimension Button
@@ -175,6 +177,14 @@ export default class Controller
         document.getElementById("helpButton")!.addEventListener("click", () => {
             window.open("help.html", "_blank")?.focus();
         });
+
+        
+        // Clear Space
+        document.getElementById("clearButton")!.addEventListener("click", () => 
+        {
+            this.space.clear();
+            show(this.space);
+        })        
 
         // z-scale range
         document.getElementById("zScale")!.addEventListener("change", (e) => {
@@ -283,7 +293,7 @@ export default class Controller
 //#endregion otner listeners
 
 //#region mouse listeners
-    addMouseListeners(canvas: HTMLElement) {
+    addMouseHandlers(canvas: HTMLElement) {
         const scale = 2;
         let x0 = 0, y0 = 0, mousedown = false;
 
