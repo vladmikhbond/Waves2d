@@ -197,9 +197,9 @@ export default class Controller
         document.getElementById("mode")!.addEventListener("change", (e) => {
             let infoParams = document.getElementById("infoParams")!.style;
             let oscilParams = document.getElementById("oscilParams")!.style;
-            let recieverParams = document.getElementById("recieverParams")!.style;
+            let receiverParams = document.getElementById("receiverParams")!.style;
 
-            infoParams.display = oscilParams.display = recieverParams.display = "none";
+            infoParams.display = oscilParams.display = receiverParams.display = "none";
 
             switch(this.mode) {
                 case Mode.Inf:
@@ -209,7 +209,7 @@ export default class Controller
                     oscilParams.display = "inline";
                     break;
                 case Mode.Rec:
-                    recieverParams.display = "inline";
+                    receiverParams.display = "inline";
                     break;
             }
         });
@@ -241,21 +241,7 @@ export default class Controller
                 } 
                 show(this.space);
             }
-        });  
-        
-        // document.getElementById("oscilParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        // {
-        //     if (e.key == "Enter") {
-        //         getOscilParams();
-        //     }
-        // }); 
-
-        // document.getElementById("recieverParams")!.addEventListener("keydown", (e: KeyboardEvent) => 
-        // {
-        //     if (e.key == "Enter") {
-        //         getReceiverParams();
-        //     }
-        // }); 
+        });          
 
         
         // do one step
