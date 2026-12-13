@@ -21,7 +21,7 @@ let show = show2d;
 
 
 enum Mode {
-    Inf, Osc, Mon, Rec, Sto, Del
+    Inf, Osc, Rec, Sto, Del
 }
 
 enum ViewMode {
@@ -43,10 +43,10 @@ export default class Controller
         this.initCanvases();
 
         // події для отримання первісних значень з елементів UI
-        // (document.getElementById("infoParams")as HTMLInputElement).dispatchEvent(new Event('change'));
-        // (document.getElementById("oscilParams")as HTMLInputElement).dispatchEvent(new Event('change'));
-        // (document.getElementById("receiverParams")as HTMLInputElement).dispatchEvent(new Event('change'));
-        // (document.getElementById("mode") as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("infoParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("oscilParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("receiverParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        (document.getElementById("mode") as HTMLInputElement).dispatchEvent(new Event('change'));
 
     }
 
@@ -54,8 +54,7 @@ export default class Controller
     {
         switch(modeElement.value) {
             case "Osc": return Mode.Osc;
-            case "Sto": return Mode.Sto;
-            case "Mon": return Mode.Mon;            
+            case "Sto": return Mode.Sto;           
             case "Rec": return Mode.Rec;            
             case "Del": return Mode.Del;
             default: return Mode.Inf;           
@@ -82,6 +81,7 @@ export default class Controller
         restoreSceneFromJson(jsonStr, this.space);
         this.stop();
         this.space.time = 0;
+        
         show(this.space);
     }
 
@@ -213,7 +213,7 @@ export default class Controller
                 case Mode.Inf:
                     infoParams.display = "inline";
                     break;
-                case Mode.Osc, Mode.Mon:
+                case Mode.Osc:
                     oscilParams.display = "inline";
                     break;
                 case Mode.Rec:
@@ -338,7 +338,7 @@ export default class Controller
             mousedown = false;
 
             switch(this.mode) {
-                case Mode.Osc: case Mode.Mon:
+                case Mode.Osc:
                     this.addOscillators(r0, c0, r1, c1); 
                     break;
                 case Mode.Sto:
