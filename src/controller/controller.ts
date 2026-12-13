@@ -39,8 +39,15 @@ export default class Controller
         this.space = new Space(ps.size, ps.k, ps.loss); 
         this.addHandlers();
         this.addMouseHandlers(canvas2d);
-        this.addDataHandlers() 
-        this.initCanvases()
+        this.addDataHandlers();
+        this.initCanvases();
+
+        // події для отримання первісних значень з елементів UI
+        // (document.getElementById("infoParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        // (document.getElementById("oscilParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        // (document.getElementById("receiverParams")as HTMLInputElement).dispatchEvent(new Event('change'));
+        // (document.getElementById("mode") as HTMLInputElement).dispatchEvent(new Event('change'));
+
     }
 
     get mode(): Mode 
@@ -182,6 +189,7 @@ export default class Controller
         // Clear Space
         document.getElementById("clearButton")!.addEventListener("click", () => 
         {
+            this.stop();
             this.space.clear();
             show(this.space);
         })        
