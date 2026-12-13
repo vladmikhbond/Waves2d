@@ -80,8 +80,7 @@ export default class Controller
     setCurrentModelWithJson(jsonStr: string ) {
         restoreSceneFromJson(jsonStr, this.space);
         this.stop();
-        this.space.time = 0;
-        
+        this.space.time = 0;  
         show(this.space);
     }
 
@@ -189,9 +188,11 @@ export default class Controller
         // Clear Space
         document.getElementById("clearButton")!.addEventListener("click", () => 
         {
-            this.stop();
             this.space.clear();
             show(this.space);
+            this.stop();
+            this.space.time = 0;
+            this.showTimeAndEnergy();            
         })        
 
         // z-scale range
@@ -266,8 +267,7 @@ export default class Controller
         this.space.step();  
         show(this.space);
         if (this.space.time % 10 == 0) {
-            timeElement.innerHTML = 
-               `T=${this.space.time} &nbsp;&nbsp; E=${this.space.energy().toFixed(4)}`;
+            this.showTimeAndEnergy();
         }
     }
 
@@ -284,6 +284,12 @@ export default class Controller
             this.step();
         }, 1);
     }
+
+    showTimeAndEnergy() {
+        timeElement.innerHTML = 
+               `T=${this.space.time} &nbsp;&nbsp; E=${this.space.energy().toFixed(4)}`;
+    }
+
 //#endregion otner listeners
 
 //#region mouse listeners
